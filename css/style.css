@@ -6,17 +6,24 @@
 }
 
 body {
-  font-family: "Poppins", sans-serif; /* Menggunakan font dari kode baru untuk dominasi */
-  background: linear-gradient(
-    135deg,
-    #0f2027,
-    #203a43,
-    #2c5364
-  ); /* Background gradien dari kode baru */
-  color: #ffffff; /* Teks putih untuk kontras */
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
   line-height: 1.6;
   padding: 30px;
   min-height: 100vh;
+}
+
+/* ====== ANIMASI ====== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ====== NAVBAR ====== */
@@ -34,7 +41,8 @@ body {
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .nav-links a {
@@ -51,7 +59,7 @@ body {
 }
 
 .nav-links a.active {
-  color: #06b6d4; /* Ditambahkan dari kode lama untuk konsistensi */
+  color: #06b6d4;
 }
 
 /* ====== KONTEN UTAMA ====== */
@@ -63,18 +71,7 @@ main {
   padding: 30px;
   backdrop-filter: blur(10px);
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
-  animation: fadeIn 1s ease forwards; /* Menggunakan animasi dari kode baru */
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  animation: fadeIn 0.8s ease forwards;
 }
 
 header {
@@ -92,9 +89,8 @@ header img {
 }
 
 h1 {
-  margin: 12px 0 4px;
+  margin-top: 12px;
   font-size: 24px;
-  color: #ffffff;
 }
 
 .subtitle {
@@ -102,35 +98,31 @@ h1 {
   font-size: 15px;
 }
 
-/* ====== BAGIAN ====== */
-section {
-  margin-bottom: 32px;
-}
-
 h2 {
   color: #06b6d4;
   font-size: 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   padding-bottom: 6px;
-  margin-bottom: 10px;
-  letter-spacing: 0.5px;
+  margin-bottom: 12px;
 }
 
 /* ====== ABOUT SECTION ====== */
-.about-section {
+.about-section,
+.experience-section {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: 25px;
   margin-top: 10px;
 }
 
-.about-image {
+.about-image,
+.experience-image {
   flex: 1 1 300px;
   text-align: center;
 }
 
-.about-image img {
+.about-image img,
+.experience-image img {
   width: 100%;
   max-width: 380px;
   border-radius: 16px;
@@ -140,7 +132,8 @@ h2 {
   transition: transform 0.3s ease;
 }
 
-.about-image img:hover {
+.about-image img:hover,
+.experience-image img:hover {
   transform: scale(1.03);
 }
 
@@ -151,52 +144,15 @@ h2 {
   font-style: italic;
 }
 
-.about-text {
-  flex: 2 1 400px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #e3eef7;
-}
-
-.about-text b {
-  color: #06b6d4; /* Ditambahkan dari kode lama */
-}
-
-/* ====== PENGALAMAN ====== */
-.experience-section {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 10px;
-}
-
-.experience-image {
-  flex: 1 1 300px;
-  text-align: center;
-}
-
-.experience-image img {
-  width: 100%;
-  max-width: 350px;
-  height: 230px;
-  object-fit: cover;
-  border-radius: 14px;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease;
-}
-
-.experience-image img:hover {
-  transform: scale(1.03);
-}
-
+.about-text,
 .experience-text {
   flex: 2 1 400px;
   font-size: 15px;
+  color: #e3eef7;
   line-height: 1.8;
-  color: #e3eef7; /* Ditambahkan dari kode lama, disesuaikan warna */
 }
 
+/* ====== PENGALAMAN ====== */
 .experience-text ul {
   list-style: none;
   padding-left: 0;
@@ -204,7 +160,6 @@ h2 {
 
 .experience-text li {
   margin-bottom: 10px;
-  list-style: none;
   position: relative;
   padding-left: 18px;
 }
@@ -216,30 +171,23 @@ h2 {
   color: #06b6d4;
 }
 
-.experience-text b {
-  color: #06b6d4; /* Ditambahkan dari kode lama */
-}
-
 /* ====== PENDIDIKAN ====== */
 .education-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 25px;
-  padding: 10px;
 }
 
 .edu-card {
   background: rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all 0.3s ease;
+  transition: 0.3s;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 .edu-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  transform: translateY(-5px);
 }
 
 .edu-card img {
@@ -256,7 +204,6 @@ h2 {
 .edu-info h2 {
   font-size: 1.1rem;
   color: #06b6d4;
-  margin-bottom: 5px;
 }
 
 .edu-info p {
@@ -264,7 +211,7 @@ h2 {
   color: #d8e2eb;
 }
 
-.edu-info .year {
+.year {
   display: inline-block;
   margin-top: 6px;
   font-size: 0.85rem;
@@ -274,129 +221,12 @@ h2 {
   border-radius: 8px;
 }
 
-/* ====== SKILLS (Ditambahkan dari kode lama, disesuaikan warna) ====== */
-.skills span {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 6px 10px;
-  border-radius: 999px;
-  margin: 3px;
-  font-size: 13px;
-  color: #e3eef7;
-}
-
-/* ====== CONTACT (Ditambahkan dari kode lama, disesuaikan warna) ====== */
-.contact {
-  list-style: none;
-  padding: 0;
-  font-size: 14px;
-  color: #9aa6b2;
-}
-
-.contact li {
-  margin: 5px 0;
-}
-
-.contact a {
-  color: #06b6d4;
-  text-decoration: none;
-}
-
-.contact a:hover {
-  text-decoration: underline;
-  color: #ffffff;
-  transition: color 0.3s ease;
-}
-
-/* ====== ANIMASI TAMBAHAN (Ditambahkan dari kode lama, tapi disesuaikan) ====== */
-section {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-section:nth-child(1) {
-  animation-delay: 0.1s;
-}
-section:nth-child(2) {
-  animation-delay: 0.2s;
-}
-section:nth-child(3) {
-  animation-delay: 0.3s;
-}
-section:nth-child(4) {
-  animation-delay: 0.4s;
-}
-section:nth-child(5) {
-  animation-delay: 0.5s;
-}
-
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ====== RESPONSIF ====== */
-@media (max-width: 700px) {
-  body {
-    padding: 15px;
-  }
-
-  .about-section,
-  .experience-section {
-    flex-direction: column;
-  }
-
-  main {
-    padding: 20px;
-  }
-
-  h1 {
-    font-size: 20px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .skills span {
-    display: block;
-    margin: 5px 0;
-  }
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-
-  main {
-    padding: 16px;
-  }
-
-  header img {
-    width: 90px;
-    height: 90px;
-  }
-
-  h1 {
-    font-size: 20px;
-  }
-
-  h2 {
-    font-size: 15px;
-  }
-}
-
 /* ====== KONTAK ====== */
 .contact {
   list-style: none;
   padding: 0;
-  margin-top: 10px;
   font-size: 15px;
+  margin-top: 10px;
 }
 
 .contact li {
@@ -417,169 +247,48 @@ section:nth-child(5) {
 .contact a {
   color: #06b6d4;
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
 .contact a:hover {
   color: #ffffff;
 }
 
-/* ====== RESET & DASAR ====== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Poppins", sans-serif; /* Menggunakan font dari kode baru untuk dominasi */
-  background: linear-gradient(
-    135deg,
-    #0f2027,
-    #203a43,
-    #2c5364
-  ); /* Background gradien dari kode baru */
-  color: #ffffff; /* Teks putih untuk kontras */
-  line-height: 1.6;
-  padding: 30px;
-  min-height: 100vh;
-}
-
-/* ====== NAVBAR ====== */
-.navbar {
-  display: flex;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border-radius: 14px;
-  padding: 12px 24px;
-  margin-bottom: 40px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 25px;
-}
-
-.nav-links a {
-  color: #e6f2ff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 15px;
-  transition: color 0.3s, transform 0.2s;
-}
-
-.nav-links a:hover {
-  color: #06b6d4;
-  transform: scale(1.05);
-}
-
-.nav-links a.active {
-  color: #06b6d4; /* Ditambahkan dari kode lama untuk konsistensi */
-}
-
-/* ====== KONTEN UTAMA ====== */
-main {
-  max-width: 900px;
-  margin: auto;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  padding: 30px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
-  animation: fadeIn 1s ease forwards; /* Menggunakan animasi dari kode baru */
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* ====== RESPONSIF ====== */
+@media (max-width: 700px) {
+  body {
+    padding: 15px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .about-section,
+  .experience-section {
+    flex-direction: column;
   }
 }
 
-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
+@media (max-width: 500px) {
+  body {
+    padding: 12px;
+  }
 
-header img {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.2);
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
+  header img {
+    width: 90px;
+    height: 90px;
+  }
 
-h1 {
-  margin: 12px 0 4px;
-  font-size: 24px;
-  color: #ffffff;
+  h2 {
+    font-size: 15px;
+  }
 }
-
-.subtitle {
-  color: #b3c7d6;
-  font-size: 15px;
-}
-
-/* ====== BAGIAN ====== */
-section {
-  margin-bottom: 32px;
-}
-
-h2 {
-  color: #06b6d4;
-  font-size: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  letter-spacing: 0.5px;
-}
-
-/* ====== ABOUT SECTION ====== */
-.about-section {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.about-image {
-  flex: 1 1 300px;
-  text-align: center;
-}
-
-.about-image img {
-  width: 100%;
-  max-width: 380px;
-  border-radius: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.about-image img:hover {
-  transform: scale(1.03);
-}
-
-.image-caption {
-  font-size: 13px;
-  color: #9aa6b2;
-  margin-top: 6px;
-  font-style: italic;
-}
-
-.about-text {
-  flex: 2 1 400px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #e3eef7;
-}
+/* ====== AKHIR STYLE.CSS ====== */
